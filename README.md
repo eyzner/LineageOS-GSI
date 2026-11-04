@@ -6,12 +6,12 @@ Unofficial Android 17 Generic System Image.
 
 - LineageOS: 24.0
 - Android: 17
-- Build date: 2026-10-29
+- Build date: 2026-11-04
 - Security patch: 2026-10-01
 - Architecture: ARM64
 - Variant: arm64_bvN
 - System-as-Root / A/B-style GSI
-- Vanilla: no bundled Google apps
+- Vanilla, microG, Gapps
 - No bundled PHH SU
 - TrebleDroid Settings included
 
@@ -26,14 +26,6 @@ Compatibility and hardware functionality may vary by device and vendor firmware.
 
 Download the compressed system image and SHA256SUMS.txt from:
 https://github.com/eyzner/LineageOS-GSI/releases
-
-Verify the download:
-
-    sha256sum -c SHA256SUMS.txt
-
-Decompress:
-
-    unxz -k lineage-24.0-20261029-UNOFFICIAL-arm64_bvN.img.xz
 
 Installation instructions depend on your device.
 Back up your data before installing.
