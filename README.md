@@ -6,12 +6,13 @@ Unofficial Android 17 Generic System Image.
 
 - LineageOS: 24.0
 - Android: 17
-- Build date: 2026-11-04
-- Security patch: 2026-10-01
+- Build date: 2026-12-10
+- Security patch: 2026-12-01
 - Architecture: ARM64
-- Variant: arm64_bvN
+- Variants: arm64_buN4 (EXT4) and arm64_buNE (EROFS)
 - System-as-Root / A/B-style GSI
-- Vanilla, microG, Gapps
+- Vanilla, microG or GApps, chosen in the setup wizard
+- Processor choice (Qualcomm Snapdragon, MediaTek, Unisoc) with the matching IMS service
 - No bundled PHH SU
 - TrebleDroid Settings included
 
@@ -19,13 +20,15 @@ Unofficial Android 17 Generic System Image.
 
 GSI for ARM64 devices supporting Project Treble with a System-as-Root (A/B-style) layout.
 
-Tested on Nothing A009P / SuperContra.
+Earlier builds were tested on Nothing A009P / SuperContra.
 Compatibility and hardware functionality may vary by device and vendor firmware.
 
 ## Download
 
 Download the compressed system image and SHA256SUMS.txt from:
 https://github.com/eyzner/LineageOS-GSI/releases
+
+See RELEASE_NOTES.md for the changes in the latest release.
 
 Installation instructions depend on your device.
 Back up your data before installing.
@@ -39,6 +42,8 @@ Back up your data before installing.
   https://github.com/cawilliamson/android_device_phh_treble
 - RestlessOS build resources:
   https://github.com/cawilliamson/treble_restlessos
+- microG: https://github.com/microg
+- MindTheGapps: https://github.com/MindTheGapps
 
 Maintainer: Aizner / eyzner.
 

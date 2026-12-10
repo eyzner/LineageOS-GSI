@@ -1,52 +1,50 @@
-# LineageOS 24.0 GSI by Aizner
+## LineageOS 24.0 GSI — Android 17
+**AIZNER · December 10, 2026**
 
-Unofficial Android 17 Generic System Image.
+### Changes
+- Rebuilt on current LineageOS 24.0 sources (security patch 2026-12-01).
+- Device compatibility patches from RestlessOS and TrebleDroid.
+- One universal build instead of separate Vanilla, GApps and microG images: the services are chosen in the setup wizard.
+- New processor choice in the setup wizard (Qualcomm Snapdragon, MediaTek, Unisoc or Other). The processor is detected automatically and the matching IMS service for VoLTE and Wi‑Fi calling is installed.
+- Both EXT4 and EROFS images.
 
-## Build information
+### Available builds
+Both images contain the same system and differ only in the filesystem. ARM64, A/B (system-as-root), no bundled SU.
 
-- LineageOS: 24.0
-- Android: 17
-- Build date: 2026-10-29
-- Security patch: 2026-10-01
-- Architecture: ARM64
-- Variant: arm64_bvN
-- System-as-Root / A/B-style GSI
-- Vanilla: no bundled Google apps
-- No bundled PHH SU
-- TrebleDroid Settings included
+- **EXT4:** lineage-24.0-20261210-UNOFFICIAL-EXT4-arm64_buN4.img.xz
+- **EROFS:** lineage-24.0-20261210-UNOFFICIAL-EROFS-arm64_buNE.img.xz — smaller, read-only. Use it if your kernel supports EROFS; otherwise use EXT4.
 
-## Device compatibility
+### First setup
+The setup wizard asks two questions:
 
-GSI for ARM64 devices supporting Project Treble with a System-as-Root (A/B-style) layout.
+1. **Processor:** Qualcomm Snapdragon, MediaTek, Unisoc or Other. The matching IMS service is installed at the end of setup. With Other, calls use the standard telephony stack.
+2. **Services:**
+   - **Vanilla:** no Google services.
+   - **microG:** GmsCore, FakeStore and GsfProxy, installed during setup. FakeStore is a compatibility component, not the Google Play Store.
+   - **GApps:** Google Play services and the Google Play Store. The device restarts once after setup to turn them on.
 
-Tested on Nothing A009P / SuperContra.
-Compatibility and hardware functionality may vary by device and vendor firmware.
+Unofficial LineageOS GSI builds for compatible ARM64 Project Treble devices. Device compatibility may vary.
 
-## Download
+### Extraction
+Run the command for your chosen build:
 
-Download the compressed system image and SHA256SUMS.txt from:
-https://github.com/eyzner/LineageOS-GSI/releases
+    xz -dk lineage-24.0-20261210-UNOFFICIAL-EXT4-arm64_buN4.img.xz
 
-Verify the download:
+    xz -dk lineage-24.0-20261210-UNOFFICIAL-EROFS-arm64_buNE.img.xz
 
-    sha256sum -c SHA256SUMS.txt
+### SHA-256 verification
+Download SHA256SUMS.txt into the same directory as the archive:
 
-Decompress:
+    sha256sum -c --ignore-missing SHA256SUMS.txt
 
-    unxz -k lineage-24.0-20261029-UNOFFICIAL-arm64_bvN.img.xz
-
-Installation instructions depend on your device.
-Back up your data before installing.
-
-## Credits and upstream projects
-
+### Credits and upstream projects
 - LineageOS: https://github.com/LineageOS
 - TrebleDroid: https://github.com/TrebleDroid
 - PHH: https://github.com/phhusson
-- Android 17 Treble device tree:
-  https://github.com/cawilliamson/android_device_phh_treble
-- RestlessOS build resources:
-  https://github.com/cawilliamson/treble_restlessos
+- Android 17 Treble device tree: https://github.com/cawilliamson/android_device_phh_treble
+- RestlessOS: https://github.com/cawilliamson/treble_restlessos
+- microG: https://github.com/microg
+- MindTheGapps: https://github.com/MindTheGapps
 
 Maintainer: Aizner / eyzner.
 
